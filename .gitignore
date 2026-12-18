@@ -1,0 +1,11 @@
+# openHAB: створюється контейнером під час запуску
+smarthome/userdata/
+smarthome/addons/
+
+# Python
+__pycache__/
+*.pyc
+
+# Резервні копії та секрети
+*.bak*
+.env

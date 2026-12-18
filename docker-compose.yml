@@ -1,0 +1,25 @@
+# Практична робота 4. Система розумного будинку з openHAB.
+# Еквівалент команд docker run з завдання 1.1 та 2.1 (openHAB 4.1.0 + Mosquitto 2.0).
+# Запуск:  docker compose up -d      Перевірка файлу:  docker compose config
+services:
+  openhab:
+    image: openhab/openhab:4.1.0
+    container_name: openhab
+    restart: unless-stopped
+    network_mode: host            # як у завданні (--net=host); веб-інтерфейс: http://localhost:8080
+    environment:
+      JAVA_OPTS: "-Duser.timezone=Europe/Kiev"
+    volumes:
+      - ./smarthome/conf:/openhab/conf
+      - ./smarthome/userdata:/openhab/userdata
+      - ./smarthome/addons:/openhab/addons
+    depends_on:
+      - mqtt-broker
+
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker
+    restart: unless-stopped
+    network_mode: host            # брокер доступний на localhost:1883
+    volumes:
+      - ./smarthome/mqtt:/mosquitto/config

@@ -10,11 +10,11 @@ when
     Item KitchenLight received command
 then
     // Автоматичні команди освітленню в режимі відсутності не вважаються активністю людини
-    if (HomeMode.state.toString == "AWAY" && triggeringItem.name != "MotionDetector" && triggeringItem.name != "DoorSensor") {
+    if (HomeMode.state.toString == "AWAY" && triggeringItemName != "MotionDetector" && triggeringItemName != "DoorSensor") {
         return;
     }
     LastActivity.postUpdate(new DateTimeType())
-    logInfo("Security", "Активність зафіксована: " + triggeringItem.name)
+    logInfo("Security", "Активність зафіксована: " + triggeringItemName)
 end
 
 rule "Визначення режиму відсутності"
